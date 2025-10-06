@@ -10,21 +10,21 @@ const Dashboard = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
     return (
-        <div className="flex h-screen bg-gray-100">
+        <div className="d-flex bg-light" style={{ height: '100vh' }}>
             {/* Sidebar */}
             <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
 
             {/* Main Content */}
-            <div className="flex-1 flex flex-col overflow-hidden">
+            <div className="flex-fill d-flex flex-column overflow-hidden">
                 <Header setSidebarOpen={setSidebarOpen} />
                 
-                <main className="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100">
-                    <div className="container mx-auto px-6 py-8">
-                        <div className="mb-8">
-                            <h1 className="text-3xl font-bold text-gray-900">
+                <main className="flex-fill overflow-auto bg-light">
+                    <div className="container-fluid p-4">
+                        <div className="mb-4">
+                            <h1 className="h3 fw-bold text-dark">
                                 Welcome back, {user?.name}!
                             </h1>
-                            <p className="text-gray-600 mt-2">
+                            <p className="text-muted">
                                 Here's what's happening with your dashboard today.
                             </p>
                         </div>
@@ -33,106 +33,124 @@ const Dashboard = () => {
                         <DashboardStats />
 
                         {/* Charts and Recent Activity */}
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+                        <div className="row g-4 mt-2">
                             {/* Chart Section */}
-                            <div className="bg-white rounded-lg shadow p-6">
-                                <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                                    Performance Overview
-                                </h3>
-                                <div className="h-64 flex items-center justify-center border-2 border-dashed border-gray-300 rounded-lg">
-                                    <div className="text-center">
-                                        <div className="text-4xl mb-2">📊</div>
-                                        <p className="text-gray-500">Chart would go here</p>
-                                        <p className="text-sm text-gray-400 mt-1">
-                                            Integration with Chart.js or similar
-                                        </p>
+                            <div className="col-lg-6">
+                                <div className="card shadow-sm h-100">
+                                    <div className="card-body">
+                                        <h3 className="card-title h5 fw-semibold mb-4">
+                                            Performance Overview
+                                        </h3>
+                                        <div className="d-flex align-items-center justify-content-center border border-2 border-dashed rounded" style={{ height: '250px' }}>
+                                            <div className="text-center">
+                                                <div style={{ fontSize: '3rem' }} className="mb-2">📊</div>
+                                                <p className="text-muted">Chart would go here</p>
+                                                <p className="small text-muted">
+                                                    Integration with Chart.js or similar
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Recent Activity */}
-                            <RecentActivity />
+                            <div className="col-lg-6">
+                                <RecentActivity />
+                            </div>
                         </div>
 
                         {/* Additional Dashboard Content */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mt-8">
-                            <div className="bg-white rounded-lg shadow p-6">
-                                <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                                    Quick Actions
-                                </h3>
-                                <div className="space-y-3">
-                                    <button className="w-full text-left p-3 rounded-lg bg-blue-50 hover:bg-blue-100 transition-colors">
-                                        <div className="flex items-center">
-                                            <div className="text-2xl mr-3">📝</div>
-                                            <div>
-                                                <h4 className="font-medium text-gray-900">Create New Post</h4>
-                                                <p className="text-sm text-gray-500">Start writing a new blog post</p>
-                                            </div>
+                        <div className="row g-4 mt-2">
+                            <div className="col-md-6 col-xl-4">
+                                <div className="card shadow-sm h-100">
+                                    <div className="card-body">
+                                        <h3 className="card-title h5 fw-semibold mb-4">
+                                            Quick Actions
+                                        </h3>
+                                        <div className="d-grid gap-3">
+                                            <button className="btn btn-outline-primary text-start p-3">
+                                                <div className="d-flex align-items-center">
+                                                    <div style={{ fontSize: '1.5rem' }} className="me-3">📝</div>
+                                                    <div>
+                                                        <h4 className="fw-medium mb-1">Create New Post</h4>
+                                                        <p className="small text-muted mb-0">Start writing a new blog post</p>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            <button className="btn btn-outline-success text-start p-3">
+                                                <div className="d-flex align-items-center">
+                                                    <div style={{ fontSize: '1.5rem' }} className="me-3">👥</div>
+                                                    <div>
+                                                        <h4 className="fw-medium mb-1">Manage Users</h4>
+                                                        <p className="small text-muted mb-0">Add or edit user accounts</p>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            <button className="btn btn-outline-info text-start p-3">
+                                                <div className="d-flex align-items-center">
+                                                    <div style={{ fontSize: '1.5rem' }} className="me-3">⚙️</div>
+                                                    <div>
+                                                        <h4 className="fw-medium mb-1">Settings</h4>
+                                                        <p className="small text-muted mb-0">Configure your preferences</p>
+                                                    </div>
+                                                </div>
+                                            </button>
                                         </div>
-                                    </button>
-                                    <button className="w-full text-left p-3 rounded-lg bg-green-50 hover:bg-green-100 transition-colors">
-                                        <div className="flex items-center">
-                                            <div className="text-2xl mr-3">👥</div>
-                                            <div>
-                                                <h4 className="font-medium text-gray-900">Manage Users</h4>
-                                                <p className="text-sm text-gray-500">Add or edit user accounts</p>
-                                            </div>
-                                        </div>
-                                    </button>
-                                    <button className="w-full text-left p-3 rounded-lg bg-purple-50 hover:bg-purple-100 transition-colors">
-                                        <div className="flex items-center">
-                                            <div className="text-2xl mr-3">⚙️</div>
-                                            <div>
-                                                <h4 className="font-medium text-gray-900">Settings</h4>
-                                                <p className="text-sm text-gray-500">Configure your preferences</p>
-                                            </div>
-                                        </div>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="bg-white rounded-lg shadow p-6">
-                                <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                                    System Status
-                                </h3>
-                                <div className="space-y-3">
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-gray-600">Server Status</span>
-                                        <span className="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">
-                                            Online
-                                        </span>
-                                    </div>
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-gray-600">Database</span>
-                                        <span className="px-2 py-1 text-xs bg-green-100 text-green-800 rounded-full">
-                                            Connected
-                                        </span>
-                                    </div>
-                                    <div className="flex items-center justify-between">
-                                        <span className="text-gray-600">Cache</span>
-                                        <span className="px-2 py-1 text-xs bg-yellow-100 text-yellow-800 rounded-full">
-                                            Warming
-                                        </span>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="bg-white rounded-lg shadow p-6">
-                                <h3 className="text-lg font-semibold text-gray-900 mb-4">
-                                    Account Info
-                                </h3>
-                                <div className="space-y-3">
-                                    <div>
-                                        <label className="text-sm text-gray-500">Name</label>
-                                        <p className="font-medium text-gray-900">{user?.name}</p>
+                            <div className="col-md-6 col-xl-4">
+                                <div className="card shadow-sm h-100">
+                                    <div className="card-body">
+                                        <h3 className="card-title h5 fw-semibold mb-4">
+                                            System Status
+                                        </h3>
+                                        <div className="d-grid gap-3">
+                                            <div className="d-flex align-items-center justify-content-between">
+                                                <span className="text-muted">Server Status</span>
+                                                <span className="badge bg-success">
+                                                    Online
+                                                </span>
+                                            </div>
+                                            <div className="d-flex align-items-center justify-content-between">
+                                                <span className="text-muted">Database</span>
+                                                <span className="badge bg-success">
+                                                    Connected
+                                                </span>
+                                            </div>
+                                            <div className="d-flex align-items-center justify-content-between">
+                                                <span className="text-muted">Cache</span>
+                                                <span className="badge bg-warning">
+                                                    Warming
+                                                </span>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <label className="text-sm text-gray-500">Email</label>
-                                        <p className="font-medium text-gray-900">{user?.email}</p>
-                                    </div>
-                                    <div>
-                                        <label className="text-sm text-gray-500">Role</label>
-                                        <p className="font-medium text-gray-900">Administrator</p>
+                                </div>
+                            </div>
+
+                            <div className="col-md-6 col-xl-4">
+                                <div className="card shadow-sm h-100">
+                                    <div className="card-body">
+                                        <h3 className="card-title h5 fw-semibold mb-4">
+                                            Account Info
+                                        </h3>
+                                        <div className="d-grid gap-3">
+                                            <div>
+                                                <label className="small text-muted">Name</label>
+                                                <p className="fw-medium mb-0">{user?.name}</p>
+                                            </div>
+                                            <div>
+                                                <label className="small text-muted">Email</label>
+                                                <p className="fw-medium mb-0">{user?.email}</p>
+                                            </div>
+                                            <div>
+                                                <label className="small text-muted">Role</label>
+                                                <p className="fw-medium mb-0">Administrator</p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

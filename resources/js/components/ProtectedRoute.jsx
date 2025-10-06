@@ -7,10 +7,12 @@ const ProtectedRoute = ({ children }) => {
 
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-100">
+            <div className="d-flex align-items-center justify-content-center bg-light" style={{ minHeight: '100vh' }}>
                 <div className="text-center">
-                    <div className="inline-block animate-spin rounded-full h-32 w-32 border-b-2 border-indigo-500"></div>
-                    <p className="mt-4 text-lg text-gray-600">Loading...</p>
+                    <div className="spinner-border text-primary" style={{ width: '3rem', height: '3rem' }} role="status">
+                        <span className="visually-hidden">Loading...</span>
+                    </div>
+                    <p className="mt-3 text-muted">Loading...</p>
                 </div>
             </div>
         );

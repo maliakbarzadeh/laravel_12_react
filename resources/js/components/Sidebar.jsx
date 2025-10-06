@@ -15,36 +15,44 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
             {/* Mobile sidebar backdrop */}
             {sidebarOpen && (
                 <div
-                    className="fixed inset-0 z-40 lg:hidden"
+                    className="position-fixed top-0 start-0 w-100 h-100 d-lg-none"
+                    style={{ zIndex: 1040, backgroundColor: 'rgba(0,0,0,0.5)' }}
                     onClick={() => setSidebarOpen(false)}
                 >
-                    <div className="fixed inset-0 bg-gray-600 bg-opacity-75"></div>
                 </div>
             )}
 
             {/* Sidebar */}
             <div
-                className={`fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${
-                    sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-                }`}
+                className="bg-white shadow-lg d-flex flex-column d-lg-block"
+                style={{
+                    width: '250px',
+                    height: '100vh',
+                    position: window.innerWidth >= 992 ? 'static' : 'fixed',
+                    top: 0,
+                    left: 0,
+                    zIndex: 1050,
+                    transform: window.innerWidth >= 992 ? 'none' : (sidebarOpen ? 'translateX(0)' : 'translateX(-100%)'),
+                    transition: 'transform 0.3s ease-in-out'
+                }}
             >
-                <div className="flex items-center justify-center h-16 bg-indigo-600">
-                    <h2 className="text-white text-xl font-bold">MyApp</h2>
+                <div className="d-flex align-items-center justify-content-center bg-primary text-white" style={{ height: '64px' }}>
+                    <h2 className="h5 fw-bold mb-0">MyApp</h2>
                 </div>
 
-                <nav className="mt-8 px-4">
-                    <ul className="space-y-2">
+                <nav className="flex-fill p-3">
+                    <ul className="nav nav-pills flex-column">
                         {navigation.map((item) => (
-                            <li key={item.name}>
+                            <li key={item.name} className="nav-item mb-1">
                                 <a
                                     href={item.href}
-                                    className={`flex items-center px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
+                                    className={`nav-link d-flex align-items-center ${
                                         item.current
-                                            ? 'bg-indigo-100 text-indigo-700'
-                                            : 'text-gray-700 hover:bg-gray-100'
+                                            ? 'active'
+                                            : 'text-dark'
                                     }`}
                                 >
-                                    <span className="text-xl mr-3">{item.icon}</span>
+                                    <span style={{ fontSize: '1.25rem' }} className="me-3">{item.icon}</span>
                                     {item.name}
                                 </a>
                             </li>
@@ -52,12 +60,14 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                     </ul>
                 </nav>
 
-                <div className="absolute bottom-0 w-full p-4">
-                    <div className="bg-gray-50 rounded-lg p-4">
-                        <p className="text-sm text-gray-600 mb-2">Need help?</p>
-                        <button className="text-sm text-indigo-600 hover:text-indigo-500 font-medium">
-                            Contact Support
-                        </button>
+                <div className="p-3 mt-auto">
+                    <div className="card bg-light">
+                        <div className="card-body p-3">
+                            <p className="small text-muted mb-2">Need help?</p>
+                            <button className="btn btn-link btn-sm p-0 text-primary">
+                                Contact Support
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

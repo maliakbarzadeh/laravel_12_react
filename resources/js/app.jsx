@@ -1,6 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import './bootstrap';
+import '../css/app.css';
 import { AuthProvider } from './contexts/AuthContext';
 import Login from './components/Login';
 import Dashboard from './components/Dashboard';
@@ -10,7 +12,7 @@ function App() {
     return (
         <AuthProvider>
             <Router>
-                <div className="min-h-screen bg-gray-100">
+                <div style={{ minHeight: '100vh' }} className="bg-light">
                     <Routes>
                         <Route path="/login" element={<Login />} />
                         <Route 
