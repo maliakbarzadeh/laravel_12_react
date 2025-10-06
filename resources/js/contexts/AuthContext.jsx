@@ -23,6 +23,9 @@ export const AuthProvider = ({ children }) => {
         try {
             const token = localStorage.getItem('token');
             if (token) {
+                // Get CSRF cookie first
+                await axios.get('/sanctum/csrf-cookie');
+                
                 axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
                 const response = await axios.get('/api/user');
                 setUser(response.data);
@@ -38,6 +41,9 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (email, password) => {
         try {
+            // Get CSRF cookie first
+            await axios.get('/sanctum/csrf-cookie');
+            
             const response = await axios.post('/api/login', { email, password });
             const { token, user } = response.data;
             
